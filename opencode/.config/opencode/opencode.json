@@ -5,6 +5,7 @@
         "subagent_depth": 2
     },
     "plugins": [
+        "@slkiser/opencode-quota",
         "oh-my-opencode-slim",
         "opencode-tokenwatch",
         "opencode-wakatime"
