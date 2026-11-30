@@ -24,3 +24,13 @@ strictDepBuilds: true
 
 # SECURITY: reject dependencies sourced from git URLs
 blockExoticSubdeps: true
+
+# REGISTRY: @scriptc publishes large per-platform packages that the default
+# npmmirror registry does not fully sync (e.g. @scriptc/runtime-linux-x64-gnu@0.4.16
+# returns 404 there, which makes pnpm drop the optional platform package).
+# Pin the scope to a mirror that carries every version.
+registries:
+  https://repo.huaweicloud.com/repository/npm/:
+    prefix: hw
+      scopes:
+        - "@scriptc"
