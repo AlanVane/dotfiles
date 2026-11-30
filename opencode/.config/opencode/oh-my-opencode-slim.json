@@ -4,7 +4,7 @@
     "presets": {
         "openai": {
             "orchestrator": {
-                "model": "openai/gpt-6-sol",
+                "model": "openai/gpt-6.1-sol",
                 "variant": "high",
                 "skills": ["*"]
             },
@@ -31,12 +31,12 @@
         },
         "opencode-go": {
             "orchestrator": {
-                "model": "opencode-go/claude-haiku-5-5",
+                "model": "opencode-go/deepseek-v4.1-flash",
                 "variant": "max",
                 "skills": ["*"]
             },
             "oracle": {
-                "model": "opencode-go/glm-5.3",
+                "model": "opencode-go/mimo-v2.6-pro",
                 "skills": ["simplify"]
             },
             "explorer": {
@@ -44,8 +44,7 @@
                 "skills": []
             },
             "designer": {
-                "model": "google/gemini-3.8-flash",
-                "variant": "high",
+                "model": "opencode-go/glm-5.3-flash",
                 "skills": []
             },
             "fixer": {
@@ -56,15 +55,44 @@
                 "model": "opencode-go/mimo-v2.6-flash",
                 "skills": []
             }
+        },
+        "opencode-zen": {
+            "orchestrator": {
+                "model": "opencode/deepseek-v4.1-flash",
+                "variant": "max",
+                "skills": ["*"]
+            },
+            "oracle": {
+                "model": "opencode/glm-5.3",
+                "skills": ["simplify"]
+            },
+            "explorer": {
+                "model": "opencode/deepseek-v4.1-flash",
+                "skills": []
+            },
+            "designer": {
+                "model": "opencode/gemini-3.8-flash",
+                "variant": "high",
+                "skills": []
+            },
+            "fixer": {
+                "model": "opencode/deepseek-v4.1-flash",
+                "skills": []
+            },
+            "observer": {
+                "model": "opencode/gpt-6-luna",
+                "variant": "high",
+                "skills": []
+            }
         }
     },
     "disabled_agents": [],
     "companion": {
         "enabled": true,
-        "position": "bottom-right",
+        "position": "top-right",
         "size": "medium",
         "gifPack": "default",
-        "loopStyle": "classic",
+        "loopStyle": "smooth",
         "speed": 1,
         "debug": false
     }
