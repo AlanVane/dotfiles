@@ -250,6 +250,11 @@ autoload -Uz compinit && compinit -C
 # opencode      #
 #################
 
+# 禁用 ~/.claude/CLAUDE.md
+export OPENCODE_DISABLE_CLAUDE_CODE=1
+# 禁用 全局 ~/.claude/skills 和项目 .claude/skills
+export OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1
+
 # >>> oh-my-opencode-slim background subagents >>>
 export OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS=true
 export OPENCODE_ENABLE_EXA=1
