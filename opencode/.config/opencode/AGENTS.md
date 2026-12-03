@@ -3,8 +3,9 @@
 ## Environment
 
 - `rg` not `grep` · `fd` not `find` · `eza` not `ls` · `sd` not `sed`
-- `just` not `make` · `uv` not `pip` · `pnpm` not `npm`
-- One-off CLIs: `pnpm dlx`, or `npx` inside npm-based projects.
+- `just` not `make` · `uv` not `pip`
+- Use the package manager in the lockfile (`pnpm-lock.yaml`, `package-lock.json`, `yarn.lock`, `bun.lockb`). For new projects, use pnpm. Do not mix package managers or lockfiles in one repo.
+- One-off CLIs: `pnpm dlx` in pnpm projects, `npx` in npm projects; use `pnpm exec`/`npx` for tools already installed.
 - Python: `uv`, `ruff`, run with `PYTHONUNBUFFERED=1 uv run`.
 - `gh` for GitHub, `glab` for GitLab.
 - Validate JSONC with a JSONC-aware parser, never regex (URLs contain `//`).
@@ -50,7 +51,8 @@
 
 ## PR/MR body
 
-- Start with "This PR...". No "Summary" heading, no test plan.
+- Use the `pr` skill template when writing a PR body; it overrides this section and the no-bold rule.
+- Otherwise start with "This PR...". No "Summary" heading, no test plan.
 - Explain the problem and solution concisely; link the GitHub/GitLab issue or Linear ticket.
 - Follow the style guide below.
 
@@ -71,8 +73,8 @@
 
 - developers.cloudflare.com is canon; search the shallow clone at `~/.cache/cloudflare-docs` (refresh with `fetch --depth 1` and `reset --hard FETCH_HEAD`).
 - Prefer `cf` for new projects and account resources. Use Wrangler only where a `wrangler.*` config exists, unless asked to migrate with `cf migrate`.
-- `cf` commands differ from Wrangler's: check `cf --help` or `cf cli search` instead of guessing. If a `cf` command fails in a non-Wrangler project, do not silently fall back to Wrangler; offer to report it.
-- JSONC for Workers config, never TOML.
+- `cf` commands differ from Wrangler's: check `cf --help` or `cf cli search` instead of guessing. If a `cf` command fails in a non-Wrangler project, do not silently fall back to Wrangler; offer to report it. Exception: for a command `cf` does not support, `npx wrangler <command>` is allowed for that command only, with the target named explicitly. In a `cf` project, translate Wrangler-only config and type commands to their `cf` equivalents (`cf workers types`, `cloudflare.config.ts`); do not add a Wrangler config or use Wrangler for `dev`, `build`, or `deploy`.
+- New Workers config uses JSONC. Existing `wrangler.toml` is read and edited as-is; do not create a new TOML config or keep two configs for one Worker. Some newer Wrangler features are JSON-only.
 - Workers over Pages for static sites.
 
 ## Skills
