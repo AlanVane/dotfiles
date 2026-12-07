@@ -36,7 +36,7 @@
                 "skills": ["*"]
             },
             "oracle": {
-                "model": "opencode-go/mimo-v2.6-pro",
+                "model": "opencode-go/hy4",
                 "skills": ["simplify"]
             },
             "explorer": {
@@ -71,7 +71,7 @@
                 "skills": []
             },
             "designer": {
-                "model": "opencode/gemini-3.8-flash",
+                "model": "opencode/glm-5.3-flash",
                 "variant": "high",
                 "skills": []
             },
@@ -80,7 +80,7 @@
                 "skills": []
             },
             "observer": {
-                "model": "opencode/gpt-6-luna",
+                "model": "opencode/mimo-v2.6-flash-free",
                 "variant": "high",
                 "skills": []
             }
