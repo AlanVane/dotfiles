@@ -1,0 +1,39 @@
+default: direct
+## Write your own rules below
+## domain(geosite:geolocation-!cn) -> proxy
+## ip(geoip:hk, geoip:mo) -> proxy
+
+source(192.168.3.0/24) -> direct
+source(100.0.0.0/8) -> direct
+port(6881-6889) -> direct
+sourcePort(6881-6889) -> direct
+domain(geosite:cn) -> direct
+ip(223.5.5.5) -> direct
+ip(119.29.29.29) -> direct
+ip(geoip:private, geoip:cn) -> direct
+## domain(geosite:category-scholar-!cn, geosite:category-scholar-cn) -> direct
+## domain(ext:"LoyalsoldierSite.dat:china-list", ext:"LoyalsoldierSite.dat:cn") -> direct
+domain(domain:netsub.bbroot.com)->direct
+domain(domain:163.com, domain:qq.com, domain:wechat.com)->direct
+
+domain(https://dns.google) -> proxy
+domain(geosite:google, geosite:github, geosite:facebook, geosite:greatfire) -> proxy
+domain(regexp: v2ray.*) -> proxy
+domain(regexp: v2fly.*) -> proxy
+domain(contains: zlibrary) -> proxy
+domain(contains: z-library) -> proxy
+domain(geosite:z-library) -> proxy
+domain(ext:"LoyalsoldierSite.dat:gfw") -> proxy
+
+## domain(geosite:category-ads) -> block
+## domain(ext:"LoyalsoldierSite.dat:category-ads-all") -> block
+
+domain(geosite:category-porn, geosite:javdb) -> proxy
+domain(regexp: thz.*) -> proxy
+domain(regexp: porn.*) -> proxy
+domain(regexp: btsow.*) -> proxy
+domain(domain: taohuaimg.com) -> proxy
+domain(regexp: bisi.*) -> proxy
+domain(regexp: madouqu.*) -> proxy
+domain(regexp: missav123.*) -> proxy
+domain(domain: u3c3.com, domain: u9a9.cc) -> proxy
