@@ -173,7 +173,7 @@ done
 gradient_cost="\033[38;2;255;165;0m${cost_text}${rst}"
 
 # 程序员名字
-username="程序员Alan(alans.top)"
+username="程序员Alan"
 username_gradient=""
 for i in $(seq 0 $((${#username} - 1))); do
     char="${username:$i:1}"
