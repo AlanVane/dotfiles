@@ -88,7 +88,7 @@
     },
     "disabled_agents": [],
     "companion": {
-        "enabled": true,
+        "enabled": false,
         "position": "top-right",
         "size": "medium",
         "gifPack": "default",

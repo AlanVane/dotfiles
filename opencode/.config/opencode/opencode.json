@@ -8,21 +8,27 @@
         "subagent_depth": 2
     },
     "permission": {
-      "bash": {
-        "*": "allow",
-        "del*": "deny",
-        "rd*": "deny",
-        "rm*": "deny",
-        "rmdir*": "deny"
-      }
+        "bash": {
+            "*": "allow",
+            "del*": "deny",
+            "rd*": "deny",
+            "rm*": "deny",
+            "rmdir*": "deny"
+        },
+        "external_directory": {
+            "/tmp/**": "allow",
+            "/tmp/opencode/**": "allow",
+            "~/.cache/cloudflare-docs": "allow",
+            "~/.local/share/opencode/**": "allow",
+            "~/projects/**": "allow"
+        }
     },
     "plugins": [
-      "@slkiser/opencode-quota",
-      "oh-my-opencode-slim",
-      "opencode-mem@latest",
-      "opencode-pr-signature",
-      "opencode-skills-tui",
-      "opencode-wakatime"
+        "@slkiser/opencode-quota",
+        "oh-my-opencode-slim",
+        "opencode-pr-signature",
+        "opencode-skills-tui",
+        "opencode-wakatime"
     ],
     "mcp": {
         "anysearch": {
@@ -44,10 +50,14 @@
                 "Authorization": "Bearer {file:~/.config/opencode/secrets/seeder-pm.key}",
                 "X-Anysearch-Client": "mcp/1.0.0"
             }
+        },
+        "second-brain": {
+            "type": "remote",
+            "url": "https://memory.alanpally.com/mcp?client=opencode"
         }
     },
     "provider": {
-      "opencode-go": {},
-      "opencode": {}
+        "opencode-go": {},
+        "opencode": {}
     }
 }
