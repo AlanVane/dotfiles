@@ -54,13 +54,14 @@ tmp/
 node_modules/
 npm-debug.log*
 yarn-error.log*
-package-lock.json
 vendor/
 
 # Compressed files
+*.tar.gz
+*.tgz
+downloads/**/*.gz
 *.7z
 *.dmg
-*.gz
 *.iso
 *.jar
 *.rar
