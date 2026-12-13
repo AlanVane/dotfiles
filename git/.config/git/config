@@ -25,10 +25,10 @@
     postBuffer = 100000000
 
 # 专为github设置的代理
-[https "https://github.com"]
-    proxy = socks5://127.0.0.1:20170
-[https "https://android.googlesource.com"]
-    proxy = socks5://127.0.0.1:20170
+[http "https://github.com"]
+    proxy = socks5h://127.0.0.1:20170
+[http "https://android.googlesource.com"]
+    proxy = socks5h://127.0.0.1:20170
 
 [user]
 # Git用户配置（用户名和邮箱）
