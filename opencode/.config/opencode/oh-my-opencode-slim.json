@@ -36,7 +36,7 @@
                 "skills": ["*"]
             },
             "oracle": {
-                "model": "opencode-go/hy4",
+                "model": "opencode-go/step-5",
                 "skills": ["simplify"]
             },
             "explorer": {
@@ -63,7 +63,7 @@
                 "skills": ["*"]
             },
             "oracle": {
-                "model": "opencode/glm-5.3",
+                "model": "opencode/claude-haiku-5-5",
                 "skills": ["simplify"]
             },
             "explorer": {
@@ -80,7 +80,7 @@
                 "skills": []
             },
             "observer": {
-                "model": "opencode/mimo-v2.6-flash-free",
+                "model": "opencode/gpt-6-luna",
                 "variant": "high",
                 "skills": []
             }
