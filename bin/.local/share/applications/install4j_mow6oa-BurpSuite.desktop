@@ -1,0 +1,9 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Type=Application
+Name=Burp Suite
+Exec="/home/alecshan/bin/BurpSuite/BurpSuite" %U
+MimeType=application/x-extension-burp;x-scheme-handler/burp;
+Icon=/home/alecshan/bin/BurpSuite/.install4j/BurpSuite.png
+Categories=Application;
+StartupWMClass=install4j-burp-StartBurp

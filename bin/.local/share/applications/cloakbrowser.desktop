@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=CloakBrowser
+Comment=Stealth Chromium build
+Exec=/home/alecshan/bin/AppImage/cloakbrowserdesktop-1.1.6-linux-x86_64.AppImage --no-sandbox %U
+Icon=web-browser
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true

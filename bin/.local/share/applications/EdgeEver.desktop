@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=EdgeEver
+Exec=/home/alecshan/bin/AppImage/EdgeEver-2.32.0-linux-x64.AppImage %u
+Terminal=false
+Type=Application
+Icon=/home/alecshan/persist/pictures/logo/edgeever-concept-open-cat.png
+StartupWMClass=edgeever
+Comment=EdgeEver
+MimeType=x-scheme-handler/edgeever;
+Categories=Office;
