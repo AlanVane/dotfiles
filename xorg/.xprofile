@@ -44,6 +44,9 @@ xset s noblank
 # => To autostart picom to achieve traspanrency
 picom -b --config $HOME/.config/picom/picom.conf
 
+# => To autostart polkit authentication agent (for pkexec / GUI admin prompts)
+/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
+
 # => 屏幕管理
 # @See https://bbs.archlinuxcn.org/viewtopic.php?pid=30400#p30400
 # polybar上某些要显示托盘图标（tray icon），须执行 xrandr --output:
