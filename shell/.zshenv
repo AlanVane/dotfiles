@@ -251,6 +251,20 @@ export OPENCODE_ENABLE_EXA=1
 
 export WRANGLER_DOCKER_BIN="$HOME/.local/bin/wrangler-docker"
 
+#################
+# sentry        #
+#################
+
+# sentry
+fpath=("$HOME/.local/share/zsh/site-functions" $fpath);
+if [[ -o interactive ]]; then
+  if ! (( $+functions[compdef] )); then
+    autoload -Uz compinit;
+    compinit;
+  fi;
+  autoload -Uz _sentry; compdef _sentry sentry;
+fi
+
 # ripgrep
 export RIPGREP_CONFIG_PATH=$HOME/.config/ripgrep/.ripgreprc
 
