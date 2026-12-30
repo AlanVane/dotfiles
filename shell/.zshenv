@@ -249,6 +249,7 @@ export OPENCODE_ENABLE_EXA=1
 # Cloudflare    #
 #################
 
+# Docker builds need the local proxy wrapper: ~/.local/bin/wrangler-docker
 export WRANGLER_DOCKER_BIN="$HOME/.local/bin/wrangler-docker"
 
 #################
