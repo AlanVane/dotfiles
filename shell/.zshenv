@@ -224,14 +224,6 @@ export MAVEN_OPTS="-Xmx2g -XX:ReservedCodeCacheSize=512m"
 export PATH="$PATH:$HOME/.claude/bin"
 
 #################
-# grok          #
-#################
-
-export PATH="$HOME/.grok/bin:$PATH"
-fpath=($HOME/.grok/completions/zsh $fpath)
-autoload -Uz compinit && compinit -C
-
-#################
 # opencode      #
 #################
 
