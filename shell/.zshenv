@@ -179,19 +179,23 @@ export PATH="$PATH:$HOME/.cargo/bin"
 # export JAVA_17_HOME=$HOME/bin/java/jdk-17.0.6
 # Azul Zulu Builds of OpenJDK
 # Java 8 (LTS)
-export JAVA_8_HOME=$HOME/bin/java/zulu8.90.0.19-ca-jdk8.0.472-linux_x64
+# export JAVA_8_HOME=$HOME/bin/java/zulu8.90.0.19-ca-jdk8.0.472-linux_x64
 # Java 11 (LTS)
-export JAVA_11_HOME=$HOME/bin/java/zulu11.84.17-ca-jdk11.0.29-linux_x64
+# export JAVA_11_HOME=$HOME/bin/java/zulu11.84.17-ca-jdk11.0.29-linux_x64
 # Java 17 (LTS)
-export JAVA_17_HOME=$HOME/bin/java/zulu17.62.17-ca-jdk17.0.17-linux_x64
+# export JAVA_17_HOME=$HOME/bin/java/zulu17.70.201-ca-jdk17.0.21.1
 # Java 21 (LTS)
-export JAVA_21_HOME=$HOME/bin/java/zulu21.46.19-ca-jdk21.0.9-linux_x64
+export JAVA_21_HOME=$HOME/bin/java/zulu21.54.201-ca-jdk21.0.13.1
+# Java 23
+export JAVA_23_HOME=$HOME/bin/java/zulu23.32.11-ca-jdk23.0.2
 # Java 25 (LTS)
-export JAVA_25_HOME=$HOME/bin/java/zulu25.30.17-ca-jdk25.0.1-linux_x64
+export JAVA_25_HOME=$HOME/bin/java/zulu25.38.201-ca-jdk25.0.5.1
+# Java 27 (STS)
+export JAVA_27_HOME=$HOME/bin/java/zulu27.30.201-ca-jdk27.0.1.1
 
 # default JDK is 25
-export JAVA_HOME=$JAVA_25_HOME
-export JRE_HOME=$JAVA_25_HOME/jre
+export JAVA_HOME=$JAVA_27_HOME
+export JRE_HOME=$JAVA_27_HOME/jre
 
 export PATH="$PATH:$JAVA_HOME/bin"
 
