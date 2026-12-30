@@ -47,10 +47,13 @@ git:
   diffRenderers:
     - colorArg: always
       command: delta --paging=never --dark --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
-  branchLogCmd: "git log --graph --color=always --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(auto)%d%C(reset)' {{branchName}} --"
+  branchLogs:
+    - customLogCommand: "git log --graph --color=always --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(auto)%d%C(reset)' {{branchName}} --"
+    - {}
   parseEmoji: true
-  allBranchesLogCmds:
-    - git log --graph --all --color=always --abbrev-commit  --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(auto)%d%C(reset)%n''          %C(white)%s%C(reset) %C(dim white)- %an%C(reset)'
+  allBranchesLogs:
+    - customLogCommand: git log --graph --all --color=always --abbrev-commit  --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(auto)%d%C(reset)%n''          %C(white)%s%C(reset) %C(dim white)- %an%C(reset)'
+    - {}
 os:
   editPreset: "nvim-remote"
   # edit: '[ -z "$NVIM" ] && (nvim -- {{filename}}) || (nvim --server "$NVIM" --remote-send "q" && nvim --server "$NVIM" --remote {{filename}})'
@@ -59,25 +62,20 @@ notARepository: "skip" # one of: 'prompt' | 'create' | 'skip' | 'quit'
 promptToReturnFromSubprocess: false
 keybinding:
   universal:
-    quit: "q"
-    quit-alt1: "<c-c>" # alternative/alias of quit
+    quit: ["q", "<c-c>"]
     return: "<esc>" # return to previous menu, will quit if there's nowhere to return
     quitWithoutChangingDirectory: "Q"
     togglePanel: "<tab>" # goto the next panel
-    prevItem: "<up>" # go one line up
-    nextItem: "<down>" # go one line down
-    prevItem-alt: "k" # go one line up
-    nextItem-alt: "j" # go one line down
+    prevItem: ["<up>", "k"] # go one line up
+    nextItem: ["<down>", "j"] # go one line down
     prevPage: "K" # go to next page in list
     nextPage: "J" # go to previous page in list
-    gotoTop: "<" # go to top of list
-    gotoBottom: ">" # go to bottom of list
+    gotoTop: ["<", <home>] # go to top of list
+    gotoBottom: [">", <end>] # go to bottom of list
     scrollLeft: "H" # scroll left within list view
     scrollRight: "L" # scroll right within list view
-    prevBlock: "<left>" # goto the previous block / panel
-    nextBlock: "<right>" # goto the next block / panel
-    prevBlock-alt: "" # goto the previous block / panel
-    nextBlock-alt: "" # goto the next block / panel
+    prevBlock: ["<left>", <backtab>] # goto the previous block / panel
+    nextBlock: ["<right>", <tab>] # goto the next block / panel
     jumpToBlock: ["1", "2", "3", "4", "5"] # goto the Nth block / panel
     nextMatch: "n"
     prevMatch: "N"
@@ -90,12 +88,8 @@ keybinding:
     new: "n"
     edit: "e"
     openFile: "o"
-    scrollUpMain: "<pgup>" # main panel scroll up
-    scrollDownMain: "<pgdown>" # main panel scroll down
-    scrollUpMain-alt1: "<c-u>" # main panel scroll up
-    scrollDownMain-alt1: "<c-d>" # main panel scroll down
-    scrollUpMain-alt2: "<disabled>" # main panel scroll up
-    scrollDownMain-alt2: "<disabled>" # main panel scroll down
+    scrollUpMain: ["<pgup>", "<c-u>"] # main panel scroll up
+    scrollDownMain: ["<pgdown>", "<c-d>"] # main panel scroll down
     executeShellCommand: ":"
     createRebaseOptionsMenu: "m"
     pushFiles: "P"
@@ -109,8 +103,7 @@ keybinding:
     undo: "z"
     redo: "<c-z>"
     filteringMenu: "<c-s>"
-    diffingMenu: "W"
-    diffingMenu-alt: "<c-e>" # deprecated
+    diffingMenu: ["W", "<c-e>"]
     copyToClipboard: "<c-o>"
     submitEditorText: "<enter>"
     extrasMenu: "@"
