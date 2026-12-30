@@ -128,7 +128,7 @@ export PATH="$PATH:$(go env GOROOT)/bin:$(go env GOBIN)"
 
 export GO111MODULE=on
 export GOPROXY="https://goproxy.cn,direct"
-export GOSUMDB=goproxy.cn/sumdb/sum.golang.org
+export GOSUMDB="sum.golang.org https://goproxy.cn/sumdb/sum.golang.org"
 
 #################
 # Python        #
