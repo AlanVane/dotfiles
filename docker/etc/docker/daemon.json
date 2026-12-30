@@ -1,5 +1,10 @@
 {
     "dns": ["223.6.6.6", "223.5.5.5"],
+    "log-driver": "json-file",
+    "log-opts": {
+        "max-size": "10m",
+        "max-file": "3"
+    },
     "registry-mirrors": [
         "https://registry.access.redhat.com",
         "https://docker.io",
