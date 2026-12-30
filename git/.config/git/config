@@ -19,6 +19,8 @@
     path = ./conf/urls.gitconfig
     path = ./config.local
 
+; 修复Git远端意外挂断，应该是Buffer太小的原因
+; https://manateelazycat.github.io/2020/02/15/git-push-hung-up/
 [http]
     postBuffer = 100000000
 [ssh]
